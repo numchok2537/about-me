@@ -459,6 +459,7 @@ footer {
 
 .carousel-slide {
   position: relative;
+  flex: 0 0 100%;
   min-width: 100%;
   aspect-ratio: 16 / 9;
   background: var(--navy);
