@@ -570,3 +570,43 @@ footer {
     right: 10px;
   }
 }
+
+/* ---- Quiz links (teaching-demo page) ---- */
+.quiz-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.quiz-link-item {
+  text-align: center;
+  background: var(--accent-tint);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.quiz-link-item img {
+  width: 160px;
+  height: 160px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px;
+  border: 1px solid var(--border);
+}
+
+.quiz-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.quiz-btn:hover {
+  background: var(--accent-dark);
+}
