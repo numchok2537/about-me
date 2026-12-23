@@ -27,6 +27,35 @@
   </p>
 </header>
 
+<section class="carousel" id="carousel" aria-label="ภาพผลงานและรางวัล">
+  <div class="carousel-track" id="carousel-track">
+    <div class="carousel-slide">
+      <img src="assets/award-rov.jpg" alt="ชนะเลิศ ระดับเหรียญทอง ทักษะอีสปอร์ต ROV อาชีวศึกษาจังหวัดนครสวรรค์" />
+      <div class="carousel-caption">
+        <h3>ชนะเลิศ ระดับเหรียญทอง</h3>
+        <p>ทักษะอีสปอร์ต (E-sports ROV) — อาชีวศึกษาจังหวัดนครสวรรค์ 2569</p>
+      </div>
+    </div>
+    <div class="carousel-slide">
+      <img src="assets/award-coding-thailand.jpg" alt="Silver Award National Coding and AI Competition Coding Thailand 2026" />
+      <div class="carousel-caption">
+        <h3>Silver Award</h3>
+        <p>National Coding &amp; AI Competition — Coding Thailand 2026 (ระดับประเทศ)</p>
+      </div>
+    </div>
+    <div class="carousel-slide">
+      <img src="assets/award-rov-regional.jpg" alt="รองชนะเลิศอันดับ 1 ทักษะอีสปอร์ต RoV ระดับภาคเหนือ มาตรฐานเหรียญทอง" />
+      <div class="carousel-caption">
+        <h3>รองชนะเลิศอันดับ 1</h3>
+        <p>ทักษะอีสปอร์ต (RoV) ระดับภาค ภาคเหนือ — มาตรฐานระดับเหรียญทอง 2569</p>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-arrow prev" id="carousel-prev" aria-label="ภาพก่อนหน้า">‹</button>
+  <button class="carousel-arrow next" id="carousel-next" aria-label="ภาพถัดไป">›</button>
+  <div class="carousel-dots" id="carousel-dots"></div>
+</section>
+
 <main>
 
   <section id="profile">
@@ -192,6 +221,63 @@
 <footer>
   เว็บไซต์แนะนำตัว — จัดทำสำหรับการสมัครตำแหน่งพนักงานราชการครู อาชีวศึกษาจังหวัดนครสวรรค์
 </footer>
+
+<script>
+(function () {
+  const track = document.getElementById("carousel-track");
+  const slides = track.children;
+  const dotsWrap = document.getElementById("carousel-dots");
+  const prevBtn = document.getElementById("carousel-prev");
+  const nextBtn = document.getElementById("carousel-next");
+  let index = 0;
+  let timer;
+
+  for (let i = 0; i < slides.length; i++) {
+    const dot = document.createElement("button");
+    dot.setAttribute("aria-label", "ไปภาพที่ " + (i + 1));
+    dot.addEventListener("click", () => goTo(i));
+    dotsWrap.appendChild(dot);
+  }
+
+  function update() {
+    track.style.transform = `translateX(-${index * 100}%)`;
+    Array.from(dotsWrap.children).forEach((d, i) =>
+      d.classList.toggle("active", i === index)
+    );
+  }
+
+  function goTo(i) {
+    index = (i + slides.length) % slides.length;
+    update();
+    resetTimer();
+  }
+
+  function next() {
+    goTo(index + 1);
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(next, 4500);
+  }
+
+  prevBtn.addEventListener("click", () => goTo(index - 1));
+  nextBtn.addEventListener("click", () => goTo(index + 1));
+
+  let startX = null;
+  track.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX));
+  track.addEventListener("touchend", (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (dx > 40) goTo(index - 1);
+    else if (dx < -40) goTo(index + 1);
+    startX = null;
+  });
+
+  update();
+  resetTimer();
+})();
+</script>
 
 </body>
 </html>
