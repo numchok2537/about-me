@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>หน่วยการเรียนรู้ | นายนำโชค พูลเขตนคร</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav>
+  <a href="index.html">หน้าแรก</a>
+  <a href="lesson-plan.html">แผนการจัดการเรียนรู้</a>
+</nav>
+
+<header class="hero" id="hero">
+  <h1 id="unit-title">หน่วยการเรียนรู้</h1>
+  <p class="role">21901-2002 การสร้างเว็บไซต์ (Website Creating)</p>
+  <p class="tagline" id="unit-hours"></p>
+</header>
+
+<main>
+
+  <section id="content">
+    <div class="section-title"><div class="num">1</div><h2>เนื้อหาโดยสังเขป</h2></div>
+    <div class="card">
+      <p class="meta" id="unit-content"></p>
+    </div>
+  </section>
+
+  <section id="objectives">
+    <div class="section-title"><div class="num">2</div><h2>จุดประสงค์การเรียนรู้</h2></div>
+    <div class="card">
+      <p class="meta" id="unit-objectives"></p>
+    </div>
+  </section>
+
+  <section id="media">
+    <div class="section-title"><div class="num">3</div><h2>สื่อ/แนวทางการจัดกิจกรรม</h2></div>
+    <div class="card">
+      <p class="meta" id="unit-media"></p>
+    </div>
+  </section>
+
+  <p style="text-align:center; margin-top: 20px;">
+    <a class="quiz-btn" href="lesson-plan.html">← กลับไปหน้าแผนการจัดการเรียนรู้</a>
+  </p>
+
+</main>
+
+<footer>แผนการจัดการเรียนรู้ — นายนำโชค พูลเขตนคร</footer>
+
+<script>
+  const UNITS = {
+    1: {
+      name: "กระบวนการและโครงสร้างการทำงานของเว็บไซต์",
+      hours: 5,
+      content: ["ความหมายและความสำคัญของเว็บไซต์", "หลักการทำงานของเว็บเซิร์ฟเวอร์และเว็บเบราว์เซอร์", "วงจรการพัฒนาเว็บไซต์ (Web Development Life Cycle)", "ประเภทของเว็บไซต์ (Static / Dynamic)"],
+      objectives: ["อธิบายกระบวนการทำงานของเว็บไซต์ได้", "บอกโครงสร้างพื้นฐานของระบบเว็บได้ถูกต้อง", "เห็นความสำคัญของการวางแผนก่อนพัฒนาเว็บไซต์"],
+      media: ["สื่อ PowerPoint แนะนำภาพรวมรายวิชา", "ตัวอย่างเว็บไซต์จริงให้วิเคราะห์โครงสร้าง", "ใบงานสรุปองค์ประกอบของเว็บไซต์"],
+    },
+    2: {
+      name: "การออกแบบเว็บไซต์",
+      hours: 10,
+      content: ["หลักการออกแบบ UX/UI เบื้องต้น", "การจัดวาง Layout ของหน้าเว็บ", "การเลือกโทนสีและฟอนต์ให้เหมาะกับเนื้อหา", "การร่างโครงร่างเว็บไซต์ (Wireframe)"],
+      objectives: ["ออกแบบโครงร่างเว็บไซต์เบื้องต้นได้", "เลือกใช้องค์ประกอบการออกแบบที่เหมาะสมกับกลุ่มเป้าหมายได้"],
+      media: ["ตัวอย่าง Wireframe จากโปรแกรม/เว็บไซต์ฟรี", "ใบงานออกแบบ Wireframe เว็บไซต์ของตนเอง"],
+    },
+    3: { link: "teaching-demo.html" },
+    4: {
+      name: "การจัดการข้อความในเว็บเพจ",
+      hours: 5,
+      content: ["การจัดรูปแบบตัวอักษร (ตัวหนา ตัวเอียง ขีดเส้นใต้)", "การจัดย่อหน้าและการจัดวางข้อความ", "การสร้างรายการแบบมีลำดับและไม่มีลำดับ (ol/ul)"],
+      objectives: ["จัดรูปแบบข้อความในหน้าเว็บด้วยแท็ก HTML ได้ถูกต้อง", "เลือกใช้รูปแบบรายการให้เหมาะกับเนื้อหาได้"],
+      media: ["ใบความรู้แท็กจัดรูปแบบข้อความ", "ใบงานฝึกจัดรูปแบบข้อความในหน้าเว็บ"],
+    },
+    5: {
+      name: "การแทรกข้อความในเว็บเพจ",
+      hours: 5,
+      content: ["การแทรกรูปภาพลงในหน้าเว็บ", "การแทรกวีดีโอและไฟล์เสียง", "การปรับขนาดและตำแหน่งของสื่อประกอบ"],
+      objectives: ["แทรกสื่อมัลติมีเดียลงในหน้าเว็บได้อย่างเหมาะสม", "ปรับแต่งขนาด/ตำแหน่งของสื่อให้สอดคล้องกับเนื้อหาได้"],
+      media: ["ไฟล์ภาพ/วีดีโอตัวอย่างสำหรับฝึกปฏิบัติ", "ใบงานแทรกสื่อมัลติมีเดียในหน้าเว็บ"],
+    },
+    6: {
+      name: "การแทรกตาราง",
+      hours: 5,
+      content: ["แท็กตาราง: table, tr, td, th", "การรวมเซลล์ในแนวนอนและแนวตั้ง (colspan / rowspan)", "การจัดรูปแบบตารางให้อ่านง่าย"],
+      objectives: ["สร้างตารางแสดงข้อมูลในหน้าเว็บได้ถูกต้อง", "จัดรูปแบบตารางให้เหมาะสมกับการนำเสนอข้อมูลได้"],
+      media: ["ใบความรู้โครงสร้างตาราง HTML", "ใบงานสร้างตารางแสดงข้อมูล (เช่น ตารางสอน/ราคาสินค้า)"],
+    },
+    7: {
+      name: "การเชื่อมโยง (Link)",
+      hours: 5,
+      content: ["แท็ก <a> และการสร้างลิงก์", "การเชื่อมโยงภายในเว็บไซต์และภายนอกเว็บไซต์", "การเชื่อมโยงไปยังอีเมลและไฟล์ดาวน์โหลด"],
+      objectives: ["สร้างลิงก์เชื่อมโยงระหว่างหน้าเว็บได้ถูกต้อง", "ใช้ลิงก์เชื่อมโยงไปยังทรัพยากรประเภทต่างๆ ได้"],
+      media: ["ใบความรู้การสร้างลิงก์", "ใบงานสร้างเว็บไซต์หลายหน้าเชื่อมโยงถึงกัน"],
+    },
+    8: {
+      name: "การแบ่งหน้าเว็บเพจด้วยเฟรม",
+      hours: 10,
+      content: ["แท็ก frameset, frame และ iframe", "ข้อดีข้อเสียของการใช้เฟรมในการออกแบบเว็บไซต์", "การแบ่งพื้นที่หน้าจอสำหรับแสดงเนื้อหาหลายส่วน"],
+      objectives: ["แบ่งหน้าเว็บเพจด้วยเฟรมได้ตรงตามวัตถุประสงค์การใช้งาน", "เลือกใช้ iframe แทรกเนื้อหาจากแหล่งอื่นได้"],
+      media: ["ใบความรู้โครงสร้างเฟรม", "ใบงานออกแบบหน้าเว็บแบบแบ่งเฟรม"],
+    },
+    9: {
+      name: "Cascading Style Sheets (CSS) และ Javascript",
+      hours: 10,
+      content: ["หลักการ CSS เบื้องต้น: Selector และ Property", "วิธีเชื่อมไฟล์ CSS เข้ากับหน้าเว็บ", "พื้นฐาน JavaScript และเหตุการณ์ (Event) เบื้องต้น"],
+      objectives: ["ใช้ CSS ตกแต่งหน้าเว็บได้ตามที่ต้องการ", "เข้าใจบทบาทเบื้องต้นของ JavaScript ในหน้าเว็บ"],
+      media: ["ใบความรู้ CSS Selector/Property", "ตัวอย่างโค้ด JavaScript เบื้องต้น", "ใบงานตกแต่งเว็บเพจด้วย CSS"],
+    },
+    10: {
+      name: "การสร้างแบบฟอร์ม",
+      hours: 5,
+      content: ["แท็กฟอร์ม: form, input, textarea, select, button", "ประเภทของ input เช่น text, email, radio, checkbox", "การส่งข้อมูลจากฟอร์มเบื้องต้น"],
+      objectives: ["สร้างแบบฟอร์มรับข้อมูลจากผู้ใช้งานได้", "เลือกชนิด input ให้เหมาะกับประเภทข้อมูลที่ต้องการเก็บ"],
+      media: ["ใบความรู้แท็กฟอร์ม HTML", "ใบงานสร้างแบบฟอร์มติดต่อ/สมัครสมาชิก"],
+    },
+    11: {
+      name: "การใช้โปรแกรมกราฟิกเสริมในการออกแบบสร้างเว็บไซต์",
+      hours: 5,
+      content: ["การใช้โปรแกรมกราฟิก เช่น Canva/Photoshop ออกแบบองค์ประกอบเว็บไซต์", "การเตรียมไฟล์ภาพสำหรับใช้งานบนเว็บ (ขนาด/นามสกุลไฟล์)", "การลดขนาดไฟล์ภาพเพื่อให้เว็บโหลดเร็วขึ้น"],
+      objectives: ["ใช้โปรแกรมกราฟิกเสริมออกแบบองค์ประกอบของเว็บไซต์ได้", "เตรียมไฟล์ภาพให้เหมาะสมกับการใช้งานบนเว็บไซต์ได้"],
+      media: ["โปรแกรม Canva หรือ Photoshop", "ใบงานออกแบบโลโก้/แบนเนอร์เว็บไซต์"],
+    },
+    12: {
+      name: "การอัพโหลดเว็บไซต์",
+      hours: 5,
+      content: ["หลักการของ Web Hosting และ Domain Name", "การใช้งานโปรแกรม FTP เบื้องต้น", "ขั้นตอนการอัพโหลดไฟล์เว็บไซต์ขึ้นเซิร์ฟเวอร์"],
+      objectives: ["อธิบายความสัมพันธ์ระหว่าง Hosting และ Domain Name ได้", "อัพโหลดเว็บไซต์ขึ้นสู่เซิร์ฟเวอร์ได้สำเร็จ"],
+      media: ["ใบความรู้เรื่อง Hosting/Domain/FTP", "บัญชีทดลอง Hosting ฟรีสำหรับฝึกปฏิบัติ"],
+    },
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  const unit = UNITS[id];
+
+  if (!unit) {
+    document.getElementById("unit-title").textContent = "ไม่พบหน่วยการเรียนรู้";
+  } else if (unit.link) {
+    window.location.href = unit.link;
+  } else {
+    document.getElementById("unit-title").textContent = `หน่วยที่ ${id}: ${unit.name}`;
+    document.getElementById("unit-hours").textContent = `${unit.hours} ชั่วโมง`;
+    document.getElementById("unit-content").innerHTML = unit.content.map((c) => `• ${c}`).join("<br>");
+    document.getElementById("unit-objectives").innerHTML = unit.objectives.map((c) => `• ${c}`).join("<br>");
+    document.getElementById("unit-media").innerHTML = unit.media.map((c) => `• ${c}`).join("<br>");
+  }
+</script>
+
+</body>
+</html>

@@ -65,16 +65,16 @@
 
   const grid = document.getElementById("unit-grid");
   UNITS.forEach((u) => {
-    const card = document.createElement(u.link ? "a" : "div");
+    const href = u.link || `unit-detail.html?id=${u.no}`;
+    const linkLabel = u.linkLabel || "ดูรายละเอียดหน่วยนี้ →";
+    const card = document.createElement("a");
     card.className = "work-card";
-    if (u.link) {
-      card.href = u.link;
-    }
+    card.href = href;
     card.innerHTML = `
       <div class="icon">${String(u.no).padStart(2, "0")}</div>
       <h3>หน่วยที่ ${u.no}: ${u.name}</h3>
       <p>${u.hours} ชั่วโมง</p>
-      ${u.link ? `<span class="link-hint">${u.linkLabel}</span>` : ""}
+      <span class="link-hint">${linkLabel}</span>
     `;
     grid.appendChild(card);
   });
