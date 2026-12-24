@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>แผนการจัดการเรียนรู้ | นายนำโชค พูลเขตนคร</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav>
+  <a href="index.html">หน้าแรก</a>
+  <a href="teaching-demo.html">สอบสอน</a>
+  <a href="#units">หน่วยการเรียนรู้</a>
+</nav>
+
+<header class="hero" id="hero">
+  <h1>แผนการจัดการเรียนรู้</h1>
+  <p class="role">21901-2002 การสร้างเว็บไซต์ (Website Creating)</p>
+  <p class="tagline">หลักสูตรประกาศนียบัตรวิชาชีพ พ.ศ. 2567 · ระดับ ปวช. · ภาคเรียนที่ 1/2568</p>
+</header>
+
+<main>
+
+  <section id="overview">
+    <div class="section-title"><div class="num">1</div><h2>ภาพรวมรายวิชา</h2></div>
+    <div class="card fields">
+      <dl>
+        <dt>รหัสวิชา</dt><dd>21901-2002</dd>
+        <dt>ชื่อวิชา</dt><dd>การสร้างเว็บไซต์ (Website Creating)</dd>
+        <dt>ระดับการศึกษา</dt><dd>ปวช.</dd>
+        <dt>หน่วยกิต</dt><dd>3 หน่วยกิต</dd>
+        <dt>เวลาเรียน</dt><dd>5 ชั่วโมง/สัปดาห์ × 18 สัปดาห์ = 90 ชั่วโมง/ภาคเรียน</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="units">
+    <div class="section-title"><div class="num">2</div><h2>หน่วยการเรียนรู้</h2></div>
+    <p class="meta" style="margin-bottom:16px;">แบ่งเนื้อหาออกเป็น 12 หน่วย รวมการวัดผลประเมินผล 10 ชั่วโมง รวมทั้งหมด 90 ชั่วโมง</p>
+    <div class="works-grid" id="unit-grid"></div>
+  </section>
+
+</main>
+
+<footer>แผนการจัดการเรียนรู้ — นายนำโชค พูลเขตนคร</footer>
+
+<script>
+  const UNITS = [
+    { no: 1, name: "กระบวนการและโครงสร้างการทำงานของเว็บไซต์", hours: 5 },
+    { no: 2, name: "การออกแบบเว็บไซต์", hours: 10 },
+    { no: 3, name: "พื้นฐานภาษา HTML", hours: 10, link: "teaching-demo.html", linkLabel: "ดูแผนการสอนโดยละเอียด →" },
+    { no: 4, name: "การจัดการข้อความในเว็บเพจ", hours: 5 },
+    { no: 5, name: "การแทรกข้อความในเว็บเพจ", hours: 5 },
+    { no: 6, name: "การแทรกตาราง", hours: 5 },
+    { no: 7, name: "การเชื่อมโยง (Link)", hours: 5 },
+    { no: 8, name: "การแบ่งหน้าเว็บเพจด้วยเฟรม", hours: 10 },
+    { no: 9, name: "Cascading Style Sheets (CSS) และ Javascript", hours: 10 },
+    { no: 10, name: "การสร้างแบบฟอร์ม", hours: 5 },
+    { no: 11, name: "การใช้โปรแกรมกราฟิกเสริมในการออกแบบสร้างเว็บไซต์", hours: 5 },
+    { no: 12, name: "การอัพโหลดเว็บไซต์", hours: 5 },
+  ];
+  const TOTAL_EVAL_HOURS = 10;
+  const TOTAL_HOURS = 90;
+
+  const grid = document.getElementById("unit-grid");
+  UNITS.forEach((u) => {
+    const card = document.createElement(u.link ? "a" : "div");
+    card.className = "work-card";
+    if (u.link) {
+      card.href = u.link;
+    }
+    card.innerHTML = `
+      <div class="icon">${String(u.no).padStart(2, "0")}</div>
+      <h3>หน่วยที่ ${u.no}: ${u.name}</h3>
+      <p>${u.hours} ชั่วโมง</p>
+      ${u.link ? `<span class="link-hint">${u.linkLabel}</span>` : ""}
+    `;
+    grid.appendChild(card);
+  });
+
+  const evalCard = document.createElement("div");
+  evalCard.className = "work-card";
+  evalCard.innerHTML = `
+    <div class="icon">✓</div>
+    <h3>วัดผลประเมินผล</h3>
+    <p>${TOTAL_EVAL_HOURS} ชั่วโมง</p>
+  `;
+  grid.appendChild(evalCard);
+</script>
+
+</body>
+</html>
